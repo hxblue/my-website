@@ -16,12 +16,14 @@ const linkAttrs = (href) => (isExternal(href) ? ' target="_blank" rel="noopener 
 
 function renderProjects(projects, urlFor) {
   return projects
-    .map(
-      (p) => `
+    .map((p) => {
+      const image = `<img src="${esc(urlFor(p.image))}" alt="${esc(p.imageAlt)}" loading="lazy" decoding="async" class="${p.isWideImage ? 'is-wide' : ''}">`;
+      const preview = p.liveUrl
+        ? `<a class="cb-project__preview" href="${esc(p.liveUrl)}"${linkAttrs(p.liveUrl)} aria-label="在线体验：${esc(p.name)}">${image}</a>`
+        : `<div class="cb-project__preview">${image}</div>`;
+      return `
     <article class="cb-project">
-      <a class="cb-project__preview" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="在线体验：${esc(p.name)}">
-        <img src="${esc(urlFor(p.image))}" alt="${esc(p.imageAlt)}" loading="lazy" decoding="async" class="${p.isWideImage ? 'is-wide' : ''}">
-      </a>
+      ${preview}
       <div class="cb-project__body">
         <div class="cb-project__meta">
           <span class="cb-label">${esc(p.label)}</span>
@@ -30,14 +32,14 @@ function renderProjects(projects, urlFor) {
         <h3 class="cb-project__title">${esc(p.name)}</h3>
         <p class="cb-muted">${esc(p.description)}</p>
         <ul class="cb-chips">${(p.highlights || []).map((h) => `<li class="cb-chip">${esc(h)}</li>`).join('')}</ul>
-        <p class="cb-tech">${(p.techStack || []).map(esc).join(' · ')}</p>
+        ${p.techStack?.length ? `<p class="cb-tech">${p.techStack.map(esc).join(' · ')}</p>` : ''}
         <div class="cb-links">
-          <a class="cb-link" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">[view source]</a>
-          <a class="cb-link" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">[live demo]</a>
+          ${p.githubUrl ? `<a class="cb-link" href="${esc(p.githubUrl)}"${linkAttrs(p.githubUrl)}>${esc(p.githubLabel || '[view source]')}</a>` : ''}
+          ${p.liveUrl ? `<a class="cb-link" href="${esc(p.liveUrl)}"${linkAttrs(p.liveUrl)}>[live demo]</a>` : ''}
         </div>
       </div>
-    </article>`,
-    )
+    </article>`;
+    })
     .join('');
 }
 

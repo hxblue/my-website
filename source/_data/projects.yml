@@ -1,4 +1,14 @@
 # 代表项目（原 src/data/projects.ts）。首页和 /projects/ 都从这里读取。
+- name: 'sspOffer 面经助手'
+  label: 'AI 应用 / 后端面试'
+  description: '我基于开源的 sspOffer 搭建的后端面试训练平台。可以练习知识点表达，整理简历、投递与实习经历，搜索面经，做 AI 模拟面试与复盘，也可以用在线 IDE 刷题。'
+  image: '/images/projects/ssp-offer.webp'
+  imageAlt: 'sspOffer 面经助手首页，展示知识点表达训练和个人素材整理'
+  status: '已上线'
+  highlights: ['八股表达训练', '简历与投递', '面经搜索', 'AI 模拟与复盘', '在线 IDE']
+  githubUrl: 'https://github.com/alvinxx1123/sspOffer-interview-assistant'
+  githubLabel: '查看上游源码'
+
 - name: 'Chblue AI Agent'
   label: 'Java 后端 / 智能体'
   description: '用 Spring Boot 和 Spring AI 搭建对话与智能体后端。对话接入 RAG 知识库检索，智能体通过 ReAct 循环调用工具，并接入 MCP 服务。'
