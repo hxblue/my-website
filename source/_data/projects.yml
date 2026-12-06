@@ -41,7 +41,7 @@
   highlights: ['Markdown 知识库', 'Supabase 评论系统', '响应式深浅色界面']
   techStack: ['Hexo', 'Butterfly', 'Markdown', 'Supabase', 'Vercel']
   githubUrl: 'https://github.com/hxblue/my-website'
-  liveUrl: 'https://my-website-two-mauve-11.vercel.app'
+  liveUrl: 'https://www.chblue.cc'
 
 - name: 'AI 智能伴侣'
   label: 'AI 应用 / 对话体验'

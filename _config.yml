@@ -11,7 +11,7 @@ language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
-url: https://my-website-two-mauve-11.vercel.app
+url: https://www.chblue.cc
 # 旧站文章地址是 /blog/<slug>，沿用 slug，保证旧链接继续有效
 permalink: blog/:slug/
 permalink_defaults:
