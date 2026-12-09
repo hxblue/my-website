@@ -2,11 +2,11 @@
 # 文档：https://hexo.io/docs/configuration
 
 # Site
-title: Chblue
+title: Chenblue
 subtitle: 'Java 后端 · AI 应用'
-description: 'Chblue 的个人作品集与技术博客，记录 Java 后端开发、AI 应用和工程实践。'
-keywords: [Chblue, 全栈, Java 后端, AI 应用, 博客, 知识库]
-author: Chblue
+description: 'Chenblue 的个人作品集与技术博客，记录 Java 后端开发、AI 应用和工程实践。'
+keywords: [Chenblue, 全栈, Java 后端, AI 应用, 博客, 知识库]
+author: Chenblue
 language: zh-CN
 timezone: Asia/Shanghai
 

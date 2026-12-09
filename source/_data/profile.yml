@@ -2,7 +2,7 @@
 
 hero:
   meta: 'Java Backend · AI Applications'
-  title: '你好，我是 Chblue。'
+  title: '你好，我是 Chenblue。'
   intro: '我主攻 Java 后端开发，关注如何把大模型接入可运行的应用。最近上线了 sspOffer 面经助手，帮助准备后端面试，也在这里分享我的 Java 项目和技术笔记。'
   links:
     - text: '→ 查看项目'
@@ -17,7 +17,7 @@ availability:
   resume_label: '→ 邮件索取简历'
   fields:
     - key: 'name'
-      value: 'Chblue'
+      value: 'Chenblue'
     - key: 'role'
       value: 'Java 后端开发实习'
     - key: 'available'

@@ -9,11 +9,11 @@
   githubUrl: 'https://github.com/alvinxx1123/sspOffer-interview-assistant'
   githubLabel: '查看上游源码'
 
-- name: 'Chblue AI Agent'
+- name: 'Chenblue AI Agent'
   label: 'Java 后端 / 智能体'
   description: '用 Spring Boot 和 Spring AI 搭建对话与智能体后端。对话接入 RAG 知识库检索，智能体通过 ReAct 循环调用工具，并接入 MCP 服务。'
   image: '/images/projects/cnblue-ai-agent.png'
-  imageAlt: 'Chblue AI Agent 智能体选择页面'
+  imageAlt: 'Chenblue AI Agent 智能体选择页面'
   isWideImage: true
   status: '已上线'
   highlights: ['RAG 知识库检索', 'ReAct 工具调用', 'MCP 服务接入']
@@ -36,20 +36,9 @@
   label: '内容平台 / 个人品牌'
   description: '想做一个能“长出内容”的个人站点 → 从 React + Notion 迁移到 Hexo + Butterfly，用 Markdown 沉淀知识，Supabase 承载评论，Vercel 自动部署 → 持续迭代内容与体验。'
   image: '/images/projects/portfolio-editorial-v2.png'
-  imageAlt: 'Chblue 个人作品集首页'
+  imageAlt: 'Chenblue 个人作品集首页'
   status: '持续迭代'
   highlights: ['Markdown 知识库', 'Supabase 评论系统', '响应式深浅色界面']
   techStack: ['Hexo', 'Butterfly', 'Markdown', 'Supabase', 'Vercel']
   githubUrl: 'https://github.com/hxblue/my-website'
   liveUrl: 'https://www.chblue.cc'
-
-- name: 'AI 智能伴侣'
-  label: 'AI 应用 / 对话体验'
-  description: '用 Streamlit 实现可配置人设、流式回复、会话持久化和错误降级，用于验证 LLM 多轮对话。演示入口会引导登录 Streamlit。'
-  image: '/images/projects/ai-partner.png'
-  imageAlt: 'AI 智能伴侣 Streamlit 应用界面'
-  status: '实验项目'
-  highlights: ['可配置 AI 人设', '流式多轮对话', '历史会话持久化']
-  techStack: ['Python', 'Streamlit', 'DeepSeek API', 'OpenAI SDK', 'JSON']
-  githubUrl: 'https://github.com/hxblue/ai-partner'
-  liveUrl: 'https://ai-partner-avpommj9cgqym7ymgz6gsb.streamlit.app'

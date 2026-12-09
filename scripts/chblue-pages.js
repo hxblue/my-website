@@ -82,7 +82,7 @@ function renderAvailability(av, emailHref, emailDisplay) {
     </div>
     <pre class="cb-availability"><code>{\n${lines}\n}</code></pre>
     <div class="cb-terminal__foot">
-      <a class="cb-terminal__link" href="${esc(emailHref)}?subject=${encodeURIComponent('索取简历 - Chblue')}">${esc(av.resume_label)}</a>
+      <a class="cb-terminal__link" href="${esc(emailHref)}?subject=${encodeURIComponent('索取简历 - Chenblue')}">${esc(av.resume_label)}</a>
       <button type="button" class="cb-copy-btn" data-copy="${esc(emailDisplay)}">复制邮箱</button>
     </div>
   </aside>`;
