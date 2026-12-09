@@ -1,0 +1,157 @@
+# 在线简历页面（/resume/）的数据源，采用公开脱敏版本（已隐藏手机号与证件照）
+
+meta:
+  name: '王乐茂 / Chenblue'
+  badge: 'Open to Intern · Agent 开发实习'
+  tagline: '暨南大学（211）网络与信息安全硕士在读 · 专注多模态 Agent 架构、Coding Agent 与后端系统工程'
+  # 后续有卡通/动漫头像时填入路径，例如 '/images/avatar-anime.webp'，留空则采用纯文字编辑风抬头
+  avatar: ''
+  avatarAlt: 'Chenblue 个人形象'
+  email: 'Wanglemao03@163.com'
+  emailSubject: '索取完整版简历 - 王乐茂'
+  # 放置脱敏 PDF 到 source/files/ 后填写路径即可启用直接下载；留空时默认使用网页 A4 打印/导出 PDF
+  pdfUrl: ''
+  pdfLabel: '下载脱敏 PDF'
+  printLabel: '导出 / 打印 A4'
+  privacyNote: '公开页面已隐藏手机号与证件照；如需含完整联系方式的原版简历，欢迎邮件联系。'
+  links:
+    - label: 'Email'
+      value: 'Wanglemao03@163.com'
+      href: 'mailto:Wanglemao03@163.com'
+      copyable: true
+    - label: 'Portfolio'
+      value: 'www.chblue.cc'
+      href: 'https://www.chblue.cc'
+    - label: 'GitHub'
+      value: 'github.com/hxblue'
+      href: 'https://github.com/hxblue'
+
+highlights:
+  - value: '26 PRs'
+    label: 'Agent 实习落地'
+    detail: '多模态硬件终端 · 跨端联调'
+  - value: '-85%'
+    label: '工具 Token 占用'
+    detail: '百级 MCP 工具延迟加载'
+  - value: '17% → 100%'
+    label: '上下文保留率'
+    detail: 'SWE-bench-Live 评测驱动'
+  - value: 'GPC 2026'
+    label: '论文已录用'
+    detail: '续航焦虑预测 · F1 +86.8%'
+
+education:
+  kicker: '01 / EDUCATION'
+  title: '教育经历'
+  items:
+    - school: '暨南大学'
+      tag: '211'
+      major: '网络与信息安全'
+      degree: '硕士研究生'
+      period: '2025-09 – 至今'
+      note: '保研至暨南大学 · 获暨南大学一等奖学金'
+    - school: '青岛大学'
+      tag: '专业排名 3/63'
+      major: '信息安全'
+      degree: '本科'
+      period: '2021-09 – 2025-06'
+      note: '国家励志奖学金 · 青岛大学一等奖学金 · 青岛大学学习标兵'
+  honors:
+    - 'CET-6：564'
+    - '蓝桥杯 C/C++ 组国赛三等奖'
+    - '全国大学生数学竞赛（非数学 A 类）二等奖'
+    - '国家励志奖学金'
+    - '暨南大学一等奖学金'
+    - '青岛大学一等奖学金'
+    - '青岛大学学习标兵'
+    - '保研至暨南大学'
+
+skills:
+  kicker: '02 / SKILLS'
+  title: '专业技能'
+  groups:
+    - name: '编程语言'
+      summary: '具备 Agent 开发与跨服务联调经验'
+      tags: ['Python', 'Java', 'C++']
+    - name: 'Agent 开发'
+      summary: '熟悉智能体循环、工具编排与检索增强'
+      tags: ['ReAct', 'Tool Calling', 'MCP', 'RAG', 'LangChain', 'Spring AI']
+    - name: '后端与存储'
+      summary: '具备 PostgreSQL 持久化及 SQL 优化经验'
+      tags: ['Spring Boot', 'MySQL', 'Redis', 'PostgreSQL']
+    - name: '工程实践'
+      summary: '具备 SSE/Kafka 联调与 K8s 发布脚本开发经验'
+      tags: ['Git', 'Linux', 'Docker', 'SSE', 'Kafka', 'Kubernetes']
+
+experience:
+  kicker: '03 / EXPERIENCE'
+  title: '实习经历'
+  items:
+    - company: '厦门光辰智能科技有限公司'
+      role: 'Agent Harness 开发实习生'
+      period: '2026.08 – 2026.10'
+      badge: '累计合并 PR 26 个'
+      techStack: ['Python', 'Go', 'PostgreSQL', 'Kafka', 'SSE', 'TOS']
+      scope: '参与智能魔镜硬件终端的多模态 Agent 产品研发，承担 Agent 服务开发及硬件终端、云端服务与小程序的联调，覆盖语音对话、拍照分析等交互场景，累计合并个人 PR 26 个。'
+      points:
+        - title: '分层记忆'
+          detail: '完成 Agent 记忆优化，实现短期记忆，扩展皮肤、业务、情节、用户画像、沟通偏好、关系边界六类长期档案；支持异步提取、增量合并、来源追踪与按需检索，承接上下文压缩后的事项。'
+        - title: '任务控制'
+          detail: '打通 Python Agent、Go 后端与微信小程序的功能卡链路，统一信息、决策、任务、结果四类卡片，支持进度展示、重试和取消；通过租户校验、幂等键与 PostgreSQL 事务锁处理重复操作。'
+        - title: '对话打断'
+          detail: '针对打断后曾出现的 30–60 秒无响应问题，协调 Agent 队列、LLM 流和工具执行，实现跨服务打断；利用递增序号隔离过期轮次，按只读查询、写操作和后台任务分别取消或脱离等待，避免新轮次等待旧任务收尾。'
+        - title: '分层上下文'
+          detail: '参与 Agent 上下文机制扩展，将稳定规则、动态用户背景与当轮注意事项分层组织，通过 Provider 接入画像、记忆和异步任务结果，按优先级与生命周期控制注入，减少重复信息对模型输入的干扰。'
+
+projects:
+  kicker: '04 / PROJECTS'
+  title: '项目经历'
+  items:
+    - name: 'Mewcode Coding Agent'
+      subtitle: '终端 AI 编程助手'
+      techStack: ['Python', 'MCP', 'ReAct', 'Skill', 'Multi-Agent']
+      metrics: ['Token 占用 -85%', '8h+ 连续会话', '保留率 17% → 100%', '弹窗 30 → ≤5 次', '重构耗时 -60%']
+      summary: '面向终端的 Python 编程 Agent，支持工具扩展、上下文管理与多 Agent 协作。'
+      points:
+        - title: '架构与工具'
+          detail: '负责五层架构设计与核心技术决策，基于 ReAct 构建 Agent Loop，支持多模型接入与 MCP 工具延迟加载；百级工具场景下，工具描述 Token 占用减少 85%。'
+        - title: '记忆与压缩'
+          detail: '实现 JSONL 会话持久化、LLM 自动记忆提取和项目指令分级加载；设计两层渐进式上下文压缩，支持 8 小时以上连续编程会话保留关键上下文。'
+        - title: '评测驱动'
+          detail: '基于 SWE-bench-Live 搭建自动评测流水线；通过自设上下文信息保留测试修复摘要模板缺陷，信息保留率由 17% 提升至 100%。'
+        - title: '权限与协作'
+          detail: '设计五层权限确认机制，单次会话弹窗由平均 30 次降至 5 次以内；实现多 Agent 并行协作与文件级隔离，跨文件重构耗时较单 Agent 降低约 60%。'
+    - name: 'Chenblue 智能协同云图库'
+      subtitle: '团队图片管理与实时协作平台'
+      liveUrl: 'http://8.163.131.203/'
+      githubUrl: 'https://github.com/hxblue/cnblue-picture'
+      techStack: ['Spring Boot', 'MySQL', 'MyBatis-Plus', 'Redis', 'Caffeine', 'WebSocket']
+      summary: '面向个人与团队的图片管理平台，支持公共图库、私有空间和团队共享空间，提供图片上传、审核、多维检索、AI 扩图与多人实时协作编辑。'
+      points:
+        - title: '登录与权限'
+          detail: '通过 Redis 与 Spring Session 管理分布式会话，结合自定义权限校验注解和 Spring AOP，统一校验用户、管理员权限。'
+        - title: '图片上传'
+          detail: '采用模板方法模式统一封装本地图片和 URL 图片上传流程，复用校验、下载、上传与资源释放逻辑，提高代码可维护性。'
+        - title: '查询优化'
+          detail: '采用 Redis 与 Caffeine 构建多级缓存，提高热门图片查询性能，以随机过期时间降低缓存雪崩风险。'
+        - title: 'AI 扩图'
+          detail: '接入阿里云百炼，封装任务创建与查询接口，通过异步轮询处理生成进度，统一错误码。'
+        - title: '实时协作'
+          detail: '基于 WebSocket 与事件驱动设计，实现团队成员对图片的多人实时协作编辑。'
+
+research:
+  kicker: '05 / RESEARCH'
+  title: '科研与论文'
+  items:
+    - title: '城市电动汽车续航焦虑状态转变预测'
+      enTitle: 'CAST-RA: Context Aware State Transition Forecasting for Range Anxiety in Urban Electric Vehicles'
+      venue: 'GPC 2026 已录用'
+      status: 'accepted'
+      metrics: ['事件级 F1 +86.8%', '预警提前量中位数 ~16 分钟']
+      summary: '针对现有充电辅助系统主要响应当前车辆状态、难以预判充电压力变化的问题，提出融合车辆历史状态与时空上下文的状态转变预测方法（CAST-RA），提前预测车辆由低充电压力向高充电压力状态的转变。结合多任务学习、连续预测聚合与候选预警过滤，减少重复提示和误报。真实车辆数据实验表明，事件级 F1 较最优对比基线相对提升 86.8%，预警提前量中位数约 16 分钟，适用于注重降低误报的提前预警场景。'
+    - title: '电动汽车动态续航焦虑测度与充电服务应用'
+      enTitle: 'Dynamic Range Anxiety for Electric Vehicles: Design and Its Application in Charging Services'
+      venue: '拟投 · Transportation Research Part C'
+      status: 'submitting'
+      metrics: ['110 站点覆盖 95.07% 需求', '识别 86.55% 状态转变', '提前量中位数 10.18 分钟']
+      summary: '针对现有续航焦虑测度仅提供行程级静态评分、难以刻画行程内变化的问题，提出随车辆电量和剩余行程动态更新的续航焦虑测度（DRA）。将历史行程测度聚合为空间优先权重，结合部分集合覆盖模型优化充电站布局与数量；通过预测未来高充电压力状态，实现主动充电引导。真实车辆数据实验表明，110 个规划站点覆盖 95.07% 的 DRA 加权需求，主动引导提前识别 86.55% 的高充电压力状态转变，预警提前量中位数为 10.18 分钟。'

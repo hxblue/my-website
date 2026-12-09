@@ -11,6 +11,7 @@ menu:
   首页: / || fas fa-home
   能力: /#about || fas fa-layer-group
   项目: /projects/ || fas fa-code
+  简历: /resume/ || fas fa-id-card
   博客: /blog/ || fas fa-book-open
   知识库||fas fa-folder-tree:
     分类: /categories/ || fas fa-folder-open

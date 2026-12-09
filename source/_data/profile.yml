@@ -1,40 +1,41 @@
 # 作品集首页的个人信息与文案（原 React 站点 Hero / Availability / About / LatestPosts / Contact 组件中的文字）
 
 hero:
-  meta: 'Java Backend · AI Applications'
+  meta: 'Agent Development · Java Backend'
   title: '你好，我是 Chenblue。'
-  intro: '我主攻 Java 后端开发，关注如何把大模型接入可运行的应用。最近上线了 sspOffer 面经助手，帮助准备后端面试，也在这里分享我的 Java 项目和技术笔记。'
+  intro: '我专注多模态 Agent 架构、Coding Agent 与后端系统工程，也关注如何把大模型能力可靠地接入真实可运行的产品。这里展示我的在线简历、代表项目与技术笔记。'
   links:
+    - text: '→ 在线简历'
+      href: '/resume/'
     - text: '→ 查看项目'
       href: '#projects'
-    - text: '→ 求职与简历'
-      href: '#opportunities'
     - text: '→ GitHub'
       href: 'https://github.com/hxblue'
 
 availability:
   note: '求职信息'
-  resume_label: '→ 邮件索取简历'
+  resume_label: '→ 在线查看简历'
+  resume_href: '/resume/'
   fields:
     - key: 'name'
       value: 'Chenblue'
     - key: 'role'
-      value: 'Java 后端开发实习'
+      value: 'Agent 开发 / 后端实习'
     - key: 'available'
       value: '到岗时间沟通确认'
     - key: 'location'
       value: '广州 / 上海 / 杭州'
     - key: '关注方向'
-      value: ['AI 应用', '后端开发', '产品体验']
+      value: ['Agent 架构', '后端开发', 'AI 应用落地']
     - key: '求职方向'
-      value: ['Java 后端', 'AI 应用开发', '全栈开发']
+      value: ['Agent 开发', 'Java 后端', 'AI 应用开发']
 
 about:
   kicker: '01 / CAPABILITIES'
   title: '技术方向与能力'
-  intro: '我目前主攻 Java 后端开发，也在学习如何把大模型能力接入实际项目。前端部分主要借助 AI 编程工具完成页面实现，对 React、Vue 等框架有初步了解，目标是能够独立完成从后端逻辑到上线交付的完整项目。'
+  intro: '我目前专注 Agent 开发与后端工程，也在持续打磨把大模型能力接入实际项目的工程实践。前端部分主要借助 AI 编程工具完成页面实现，对 React、Vue 等框架有初步了解，目标是能够独立完成从后端与 Agent 逻辑到上线交付的完整项目。'
   meta:
-    - ['主攻方向', 'Java 后端开发']
+    - ['主攻方向', 'Agent 开发 / Java 后端']
     - ['持续关注', 'AI 应用落地']
     - ['前端定位', '支持项目完整呈现']
     - ['工程实践', '部署、迭代与复盘']
@@ -52,7 +53,7 @@ latest_section:
 contact:
   kicker: '04 / CONTACT'
   title: '如果你对我的项目感兴趣，欢迎联系我。'
-  intro: '欢迎交流 Java 后端、AI 应用和项目实践。'
+  intro: '欢迎交流 Agent 架构、Java 后端和项目实践。'
   links:
     - label: 'GitHub'
       value: 'github.com/hxblue'

@@ -721,7 +721,7 @@ function buildShareCardSvg(qr, url, theme) {
 
   <!-- 底部品牌署名与网址胶囊 -->
   <text x="${W / 2}" y="948" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="52" font-weight="700" letter-spacing="1" fill="#1a1a1a">Chenblue</text>
-  <text x="${W / 2}" y="994" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" letter-spacing="1.5" fill="#6b6b6b">Java 后端开发 · AI 应用实践</text>
+  <text x="${W / 2}" y="994" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" letter-spacing="1.5" fill="#6b6b6b">Agent 开发 · Java 后端</text>
 
   <!-- 网址胶囊 -->
   <rect x="275" y="1036" width="350" height="58" rx="29" fill="#1a1a1a" />
@@ -761,7 +761,7 @@ function buildShareCardSvg(qr, url, theme) {
 
   <!-- 底部品牌署名与网址胶囊 -->
   <text x="${W / 2}" y="948" text-anchor="middle" font-family="Georgia, 'Noto Serif SC', 'Songti SC', serif" font-size="52" font-weight="700" letter-spacing="1" fill="#ffffff">Chenblue</text>
-  <text x="${W / 2}" y="994" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" letter-spacing="1.5" fill="#a1a1aa">Java Backend · AI Applications</text>
+  <text x="${W / 2}" y="994" text-anchor="middle" font-family="'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="400" letter-spacing="1.5" fill="#a1a1aa">Agent Development · Java Backend</text>
 
   <!-- 网址胶囊 -->
   <rect x="275" y="1036" width="350" height="58" rx="29" fill="#18181b" stroke="url(#qr-dark-accent)" stroke-width="1.6" />

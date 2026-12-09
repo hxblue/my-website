@@ -101,14 +101,19 @@ body {
   color: var(--cb-accent) !important;
 }
 
-/* ===== 作品集页面容器重置 ===== */
+/* ===== 作品集与简历页面容器重置 ===== */
 .type-home-portfolio #content-inner,
 .type-projects #content-inner {
   max-width: 1200px;
 }
 
+.type-resume #content-inner {
+  max-width: 960px;
+}
+
 .type-home-portfolio #page,
-.type-projects #page {
+.type-projects #page,
+.type-resume #page {
   background: transparent;
   box-shadow: none;
   border: 0 !important;
@@ -116,12 +121,14 @@ body {
 }
 
 .type-home-portfolio .page-title,
-.type-projects .page-title {
+.type-projects .page-title,
+.type-resume .page-title {
   display: none;
 }
 
 .type-home-portfolio #article-container,
-.type-projects #article-container {
+.type-projects #article-container,
+.type-resume #article-container {
   font-size: 16.5px;
   line-height: 1.72;
 }
@@ -706,6 +713,74 @@ body {
 .cb-contact__list a:last-child { border-bottom: 0 !important; }
 .cb-contact__list .cb-link { justify-self: start; word-break: break-all; }
 
+.cb-contact__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cb-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+}
+
+.cb-qr-box {
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--cb-line);
+  background: var(--cb-soft);
+}
+.cb-qr-box--sm {
+  width: 78px;
+  height: 78px;
+}
+
+.cb-qr-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.cb-qr-img--dark,
+.cb-qr-dl--dark {
+  display: none !important;
+}
+[data-theme="dark"] .cb-qr-img--light,
+[data-theme="dark"] .cb-qr-dl--light {
+  display: none !important;
+}
+[data-theme="dark"] .cb-qr-img--dark {
+  display: block !important;
+}
+[data-theme="dark"] .cb-qr-dl--dark {
+  display: inline-flex !important;
+}
+
+.cb-qr-card__body {
+  min-width: 0;
+}
+.cb-qr-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+.cb-qr-card__body .cb-small {
+  margin-top: 4px !important;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.cb-qr-card__actions {
+  margin-top: 10px;
+}
+
 /* ===== 轻量滚动入场动效 ===== */
 .cb-reveal {
   opacity: 0;
@@ -757,4 +832,547 @@ body {
   .cb-skill,
   .cb-post,
   .cb-project__preview { transition: none; }
+}
+
+/* ===== 在线简历页面（/resume/） ===== */
+.cb-resume {
+  padding-bottom: 48px;
+}
+
+.cb-resume h4 {
+  margin: 0;
+  padding: 0;
+}
+.cb-resume h4::before {
+  display: none;
+}
+
+.cb-resume-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(20px, 4vh, 44px) 0 28px;
+  border-bottom: 1px solid var(--cb-line);
+}
+
+.cb-resume-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cb-resume-hero__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.cb-resume-print-qr {
+  display: none;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.cb-resume-print-qr img {
+  width: 76px;
+  height: 76px;
+  border-radius: 6px;
+  display: block;
+}
+.cb-resume-print-qr span {
+  font-family: var(--cb-mono);
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #555555;
+}
+
+.cb-resume-avatar {
+  flex-shrink: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--cb-line);
+  background: var(--cb-soft);
+}
+.cb-resume-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cb-resume-hero__name {
+  font-family: var(--cb-serif);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-top: 16px !important;
+  color: var(--cb-ink);
+}
+
+.cb-resume-hero__tagline {
+  margin-top: 12px !important;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cb-muted);
+  max-width: 680px;
+}
+
+.cb-resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.cb-resume-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cb-mono);
+  font-size: 13px;
+}
+
+.cb-resume-copy {
+  padding: 2px 8px;
+  font-family: var(--cb-mono);
+  font-size: 11px;
+  color: var(--cb-muted);
+  background: var(--cb-soft);
+  border: 1px solid var(--cb-line);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.cb-resume-copy:hover {
+  color: var(--cb-accent);
+  border-color: var(--cb-accent);
+}
+
+.cb-resume-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+/* 章节快速锚点条 */
+.cb-resume-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--cb-line);
+  font-family: var(--cb-mono);
+  font-size: 12.5px;
+}
+.cb-resume-toc a {
+  color: var(--cb-muted) !important;
+  transition: color 0.2s;
+}
+.cb-resume-toc a:hover {
+  color: var(--cb-accent) !important;
+}
+
+/* 核心亮点速览条 */
+.cb-resume-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.cb-resume-stat {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  padding: 18px 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.cb-resume-stat:hover {
+  border-color: var(--cb-line-strong);
+  transform: translateY(-2px);
+}
+.cb-resume-stat__val {
+  font-family: var(--cb-serif);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cb-accent);
+}
+.cb-resume-stat__label {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+.cb-resume-stat__detail {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--cb-muted);
+  line-height: 1.5;
+}
+
+/* 简历各分区 */
+.cb-resume-section {
+  margin-top: 52px;
+  padding-top: 44px;
+  border-top: 1px solid var(--cb-line);
+}
+.cb-resume-section__title {
+  font-family: var(--cb-serif);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 10px !important;
+  margin-bottom: 24px !important;
+  color: var(--cb-ink);
+}
+
+/* 教育经历 */
+.cb-resume-edu-grid {
+  display: grid;
+  gap: 16px;
+}
+.cb-resume-edu {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  padding: 20px 22px;
+}
+.cb-resume-edu__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.cb-resume-edu__school-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.cb-resume-edu__school {
+  font-family: var(--cb-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+.cb-resume-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-family: var(--cb-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cb-accent);
+  background: var(--cb-accent-soft);
+}
+.cb-resume-edu__major {
+  margin-top: 8px !important;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cb-ink);
+}
+.cb-resume-honors {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 技能矩阵 */
+.cb-resume-skills-grid {
+  display: grid;
+  gap: 16px;
+}
+.cb-resume-skill {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  padding: 20px 22px;
+}
+.cb-resume-skill__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.cb-resume-skill__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+.cb-resume-skill .cb-chips {
+  margin-top: 12px;
+}
+
+/* 实习 / 项目 / 科研通用卡片 */
+.cb-resume-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.cb-resume-card {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  padding: 24px 26px;
+}
+.cb-resume-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.cb-resume-card__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.cb-resume-card__title {
+  font-family: var(--cb-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--cb-ink);
+}
+.cb-resume-card__dash {
+  font-size: 15px;
+  font-weight: 400;
+}
+.cb-resume-card__sub {
+  margin-top: 4px !important;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cb-accent);
+}
+.cb-resume-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cb-resume-stack {
+  margin-top: 14px;
+}
+.cb-resume-scope {
+  margin-top: 14px !important;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--cb-body);
+}
+
+/* 实习 2x2 要点卡 */
+.cb-resume-points-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.cb-resume-point-box {
+  padding: 15px 17px;
+  border-radius: 8px;
+  background: var(--cb-soft);
+  border-left: 3px solid var(--cb-accent);
+}
+.cb-resume-point-box__title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--cb-ink);
+  margin-bottom: 6px !important;
+}
+
+/* 项目量化指标胶囊 */
+.cb-resume-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cb-resume-metric {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--cb-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cb-accent);
+  background: var(--cb-accent-soft);
+  border: 1px solid rgba(255, 107, 53, 0.22);
+}
+
+/* 项目条列 */
+.cb-resume-list {
+  margin-top: 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cb-resume-list li {
+  position: relative;
+  padding-left: 16px !important;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--cb-body);
+}
+.cb-resume-list li::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cb-accent);
+}
+.cb-resume-list li strong {
+  color: var(--cb-ink);
+  font-weight: 600;
+}
+
+/* 科研论文 */
+.cb-resume-paper-en {
+  margin-top: 4px !important;
+  font-family: var(--cb-mono);
+  font-size: 12.5px;
+  color: var(--cb-muted);
+  line-height: 1.5;
+}
+.cb-resume-paper-abs {
+  margin-top: 14px !important;
+  color: var(--cb-body);
+}
+
+/* 底部隐私与联系条 */
+.cb-resume-footer {
+  margin-top: 52px;
+  padding: 24px 26px;
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+}
+.cb-resume-footer__info {
+  flex: 1 1 320px;
+}
+.cb-resume-footer__note {
+  margin-top: 8px !important;
+  font-size: 14.5px;
+  color: var(--cb-muted);
+}
+.cb-resume-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.cb-resume-footer__qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 20px;
+  border-left: 1px solid var(--cb-line);
+}
+.cb-resume-footer__qr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .cb-resume-footer__qr {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--cb-line);
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .cb-resume-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cb-resume-edu-grid,
+  .cb-resume-skills-grid,
+  .cb-resume-points-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== A4 打印 / 导出 PDF 样式 ===== */
+@media print {
+  #page-header,
+  #footer,
+  #rightside,
+  .cb-resume-hero__actions,
+  .cb-resume-toc,
+  .cb-resume-copy,
+  .cb-resume-footer,
+  .cb-resume-card__links {
+    display: none !important;
+  }
+
+  body,
+  [data-theme="dark"] body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  .type-resume #content-inner {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cb-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cb-resume-hero {
+    padding: 0 0 14px !important;
+  }
+
+  .cb-resume-print-qr {
+    display: flex !important;
+  }
+
+  .cb-resume-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-top: 14px !important;
+    gap: 8px !important;
+  }
+
+  .cb-resume-section {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+  }
+
+  .cb-resume-card,
+  .cb-resume-edu,
+  .cb-resume-skill,
+  .cb-resume-stat {
+    break-inside: avoid;
+    box-shadow: none !important;
+    padding: 12px 14px !important;
+  }
 }

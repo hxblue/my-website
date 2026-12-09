@@ -63,7 +63,7 @@ function renderProjectsSection(data, urlFor) {
   </section>`;
 }
 
-function renderAvailability(av, emailHref, emailDisplay) {
+function renderAvailability(av, emailHref, emailDisplay, urlFor) {
   const val = (v) =>
     Array.isArray(v)
       ? `[${v.map((x) => `<span class="cb-json-str">"${esc(x)}"</span>`).join(', ')}]`
@@ -71,6 +71,9 @@ function renderAvailability(av, emailHref, emailDisplay) {
   const lines = av.fields
     .map((f, i) => `  <span class="cb-json-key">"${esc(f.key)}"</span>: ${val(f.value)}${i < av.fields.length - 1 ? ',' : ''}`)
     .join('\n');
+  const resumeHref = av.resume_href
+    ? urlFor(av.resume_href)
+    : `${emailHref}?subject=${encodeURIComponent('索取简历 - Chenblue')}`;
   return `
   <aside id="opportunities" class="cb-terminal" aria-labelledby="opportunities-title">
     <div class="cb-terminal__bar">
@@ -82,7 +85,7 @@ function renderAvailability(av, emailHref, emailDisplay) {
     </div>
     <pre class="cb-availability"><code>{\n${lines}\n}</code></pre>
     <div class="cb-terminal__foot">
-      <a class="cb-terminal__link" href="${esc(emailHref)}?subject=${encodeURIComponent('索取简历 - Chenblue')}">${esc(av.resume_label)}</a>
+      <a class="cb-terminal__link" href="${esc(resumeHref)}">${esc(av.resume_label)}</a>
       <button type="button" class="cb-copy-btn" data-copy="${esc(emailDisplay)}">复制邮箱</button>
     </div>
   </aside>`;
@@ -117,6 +120,12 @@ const CLIENT_ENHANCEMENT_SCRIPT = `
         document.body.removeChild(ta);
         done();
       }
+    });
+  });
+
+  document.querySelectorAll('.cb-print-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.print();
     });
   });
 
@@ -197,7 +206,7 @@ function renderHome(ctx) {
       <p class="cb-hero__intro">${esc(p.hero.intro)}</p>
       <div class="cb-hero__actions">${heroActions}</div>
     </div>
-    ${renderAvailability(p.availability, emailItem.href, emailItem.value)}
+    ${renderAvailability(p.availability, emailItem.href, emailItem.value, urlFor)}
   </section>
 
   <section id="about" class="cb-section">
@@ -235,25 +244,307 @@ function renderHome(ctx) {
         <h2 class="cb-section__title">${esc(p.contact.title)}</h2>
         <p class="cb-muted cb-lead">${esc(p.contact.intro)}</p>
       </div>
-      <div class="cb-contact__list">
-        ${p.contact.links
-          .map(
-            (l) => `<a href="${esc(l.href)}"${linkAttrs(l.href)}><span class="cb-muted">${esc(l.label)}</span><span class="cb-link">${esc(l.value)}</span></a>`,
-          )
-          .join('')}
+      <div class="cb-contact__side">
+        <div class="cb-contact__list">
+          ${p.contact.links
+            .map(
+              (l) => `<a href="${esc(l.href)}"${linkAttrs(l.href)}><span class="cb-muted">${esc(l.label)}</span><span class="cb-link">${esc(l.value)}</span></a>`,
+            )
+            .join('')}
+        </div>
+        <div class="cb-qr-card">
+          <div class="cb-qr-box" aria-hidden="true">
+            <img class="cb-qr-img cb-qr-img--light" src="${urlFor('/images/qrcode/chblue-qr-light.svg')}" alt="Chenblue 个人作品集二维码" loading="lazy" decoding="async">
+            <img class="cb-qr-img cb-qr-img--dark" src="${urlFor('/images/qrcode/chblue-qr-dark.svg')}" alt="Chenblue 个人作品集二维码" loading="lazy" decoding="async">
+          </div>
+          <div class="cb-qr-card__body">
+            <p class="cb-qr-card__title">扫码访问 · 分享名片</p>
+            <p class="cb-muted cb-small">手机扫码浏览 www.chblue.cc，或保存分享名片图。</p>
+            <div class="cb-qr-card__actions">
+              <a class="cb-btn cb-btn--sm cb-btn--ghost cb-qr-dl--light" href="${urlFor('/images/qrcode/chblue-card-light.png')}" download="chenblue-card-light.png">下载分享名片 ↓</a>
+              <a class="cb-btn cb-btn--sm cb-btn--ghost cb-qr-dl--dark" href="${urlFor('/images/qrcode/chblue-card-dark.png')}" download="chenblue-card-dark.png">下载分享名片 ↓</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </div>${CLIENT_ENHANCEMENT_SCRIPT}`;
 }
 
-// 页面中写 {% chblue_home %} / {% chblue_projects %} 即可渲染
+function renderResume(ctx) {
+  const r = ctx.site.data.resume;
+  if (!r) return '<div class="cb-home"><p class="cb-muted">简历数据未配置。</p></div>';
+  const urlFor = ctx.url_for.bind(ctx);
+  const m = r.meta || {};
+  const mailtoFull = `mailto:${m.email || ''}?subject=${encodeURIComponent(m.emailSubject || '索取完整版简历')}`;
+
+  const avatarHtml = m.avatar
+    ? `<div class="cb-resume-avatar"><img src="${esc(urlFor(m.avatar))}" alt="${esc(m.avatarAlt || m.name)}" loading="lazy" decoding="async"></div>`
+    : '';
+
+  const contactLinksHtml = (m.links || [])
+    .map((item) => {
+      const copyBtn = item.copyable
+        ? `<button type="button" class="cb-resume-copy cb-copy-btn" data-copy="${esc(item.value)}" aria-label="复制 ${esc(item.label)}">复制</button>`
+        : '';
+      return `
+      <span class="cb-resume-meta-item">
+        <span class="cb-label">${esc(item.label)}</span>
+        <a class="cb-link" href="${esc(item.href)}"${linkAttrs(item.href)}>${esc(item.value)}</a>
+        ${copyBtn}
+      </span>`;
+    })
+    .join('');
+
+  const actionsHtml = m.pdfUrl
+    ? `
+      <a class="cb-btn cb-btn--primary" href="${esc(urlFor(m.pdfUrl))}" download>${esc(m.pdfLabel || '下载脱敏 PDF')} ↓</a>
+      <button type="button" class="cb-btn cb-btn--ghost cb-print-btn">${esc(m.printLabel || '打印 A4')}</button>
+      <a class="cb-btn cb-btn--text" href="${esc(mailtoFull)}">索取完整版 ↗</a>`
+    : `
+      <button type="button" class="cb-btn cb-btn--primary cb-print-btn">${esc(m.printLabel || '导出 / 打印脱敏 PDF')}</button>
+      <a class="cb-btn cb-btn--ghost" href="${esc(mailtoFull)}">邮件索取完整版 ↗</a>`;
+
+  const highlightsHtml = (r.highlights || [])
+    .map(
+      (h) => `
+      <div class="cb-resume-stat cb-reveal">
+        <div class="cb-resume-stat__val">${esc(h.value)}</div>
+        <div class="cb-resume-stat__label">${esc(h.label)}</div>
+        <div class="cb-resume-stat__detail">${esc(h.detail)}</div>
+      </div>`,
+    )
+    .join('');
+
+  const eduItemsHtml = (r.education?.items || [])
+    .map(
+      (e) => `
+      <article class="cb-resume-edu cb-reveal">
+        <div class="cb-resume-edu__head">
+          <div class="cb-resume-edu__school-wrap">
+            <h3 class="cb-resume-edu__school">${esc(e.school)}</h3>
+            ${e.tag ? `<span class="cb-resume-badge">${esc(e.tag)}</span>` : ''}
+          </div>
+          <span class="cb-mono cb-muted">${esc(e.period)}</span>
+        </div>
+        <p class="cb-resume-edu__major">${esc(e.major)} · ${esc(e.degree)}</p>
+        ${e.note ? `<p class="cb-muted cb-small">${esc(e.note)}</p>` : ''}
+      </article>`,
+    )
+    .join('');
+
+  const honorsHtml = (r.education?.honors || [])
+    .map((h) => `<li class="cb-chip cb-chip--soft">${esc(h)}</li>`)
+    .join('');
+
+  const skillsHtml = (r.skills?.groups || [])
+    .map(
+      (g, idx) => `
+      <article class="cb-resume-skill cb-reveal">
+        <div class="cb-resume-skill__head">
+          <span class="cb-kicker">${String(idx + 1).padStart(2, '0')}</span>
+          <h3 class="cb-resume-skill__title">${esc(g.name)}</h3>
+        </div>
+        ${g.summary ? `<p class="cb-muted cb-small">${esc(g.summary)}</p>` : ''}
+        <ul class="cb-chips">${(g.tags || []).map((t) => `<li class="cb-chip">${esc(t)}</li>`).join('')}</ul>
+      </article>`,
+    )
+    .join('');
+
+  const expHtml = (r.experience?.items || [])
+    .map(
+      (exp) => `
+      <article class="cb-resume-card cb-reveal">
+        <div class="cb-resume-card__head">
+          <div>
+            <div class="cb-resume-card__title-row">
+              <h3 class="cb-resume-card__title">${esc(exp.company)}</h3>
+              ${exp.badge ? `<span class="cb-status cb-status--live"><i class="cb-status__dot" aria-hidden="true"></i>${esc(exp.badge)}</span>` : ''}
+            </div>
+            <p class="cb-resume-card__sub">${esc(exp.role)}</p>
+          </div>
+          <span class="cb-mono cb-muted">${esc(exp.period)}</span>
+        </div>
+        ${exp.techStack?.length ? `<ul class="cb-chips cb-resume-stack">${exp.techStack.map((t) => `<li class="cb-chip cb-chip--soft">${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${exp.scope ? `<p class="cb-resume-scope">${esc(exp.scope)}</p>` : ''}
+        <div class="cb-resume-points-grid">
+          ${(exp.points || [])
+            .map(
+              (pt) => `
+            <div class="cb-resume-point-box">
+              <h4 class="cb-resume-point-box__title">${esc(pt.title)}</h4>
+              <p class="cb-small">${esc(pt.detail)}</p>
+            </div>`,
+            )
+            .join('')}
+        </div>
+      </article>`,
+    )
+    .join('');
+
+  const projHtml = (r.projects?.items || [])
+    .map(
+      (proj) => `
+      <article class="cb-resume-card cb-reveal">
+        <div class="cb-resume-card__head">
+          <div>
+            <div class="cb-resume-card__title-row">
+              <h3 class="cb-resume-card__title">${esc(proj.name)}</h3>
+              ${proj.subtitle ? `<span class="cb-muted cb-resume-card__dash">— ${esc(proj.subtitle)}</span>` : ''}
+            </div>
+          </div>
+          ${
+            proj.liveUrl || proj.githubUrl
+              ? `<div class="cb-resume-card__links">
+                  ${proj.liveUrl ? `<a class="cb-btn cb-btn--sm cb-btn--primary" href="${esc(proj.liveUrl)}"${linkAttrs(proj.liveUrl)}>在线体验 ↗</a>` : ''}
+                  ${proj.githubUrl ? `<a class="cb-btn cb-btn--sm cb-btn--ghost" href="${esc(proj.githubUrl)}"${linkAttrs(proj.githubUrl)}>GitHub</a>` : ''}
+                </div>`
+              : ''
+          }
+        </div>
+        ${proj.techStack?.length ? `<ul class="cb-chips cb-resume-stack">${proj.techStack.map((t) => `<li class="cb-chip cb-chip--soft">${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${
+          proj.metrics?.length
+            ? `<div class="cb-resume-metrics">${proj.metrics.map((mt) => `<span class="cb-resume-metric">${esc(mt)}</span>`).join('')}</div>`
+            : ''
+        }
+        ${proj.summary ? `<p class="cb-resume-scope">${esc(proj.summary)}</p>` : ''}
+        <ul class="cb-resume-list">
+          ${(proj.points || [])
+            .map(
+              (pt) => `
+            <li>
+              <strong>${esc(pt.title)}：</strong>${esc(pt.detail)}
+            </li>`,
+            )
+            .join('')}
+        </ul>
+      </article>`,
+    )
+    .join('');
+
+  const researchHtml = (r.research?.items || [])
+    .map((paper) => {
+      const statusCls = paper.status === 'accepted' ? 'cb-status--live' : 'cb-status--active';
+      return `
+      <article class="cb-resume-card cb-reveal">
+        <div class="cb-resume-card__head">
+          <div>
+            <h3 class="cb-resume-card__title">${esc(paper.title)}</h3>
+            ${paper.enTitle ? `<p class="cb-resume-paper-en">${esc(paper.enTitle)}</p>` : ''}
+          </div>
+          ${paper.venue ? `<span class="cb-status ${statusCls}"><i class="cb-status__dot" aria-hidden="true"></i>${esc(paper.venue)}</span>` : ''}
+        </div>
+        ${
+          paper.metrics?.length
+            ? `<div class="cb-resume-metrics">${paper.metrics.map((mt) => `<span class="cb-resume-metric">${esc(mt)}</span>`).join('')}</div>`
+            : ''
+        }
+        <p class="cb-small cb-resume-paper-abs">${esc(paper.summary)}</p>
+      </article>`;
+    })
+    .join('');
+
+  return `
+<div class="cb-home cb-resume">
+  <header class="cb-resume-hero">
+    <div class="cb-resume-hero__top">
+      <div class="cb-resume-hero__main">
+        ${avatarHtml}
+        <div class="cb-resume-hero__text">
+          <p class="cb-eyebrow"><i class="cb-eyebrow__dot" aria-hidden="true"></i>${esc(m.badge)}</p>
+          <h1 class="cb-resume-hero__name">${esc(m.name)}</h1>
+          <p class="cb-resume-hero__tagline">${esc(m.tagline)}</p>
+          <div class="cb-resume-meta">${contactLinksHtml}</div>
+        </div>
+      </div>
+      <div class="cb-resume-print-qr" aria-hidden="true">
+        <img src="${urlFor('/images/qrcode/chblue-qr-light.svg')}" alt="Chenblue 作品集二维码">
+        <span>在线作品集<br>www.chblue.cc</span>
+      </div>
+    </div>
+    <div class="cb-resume-hero__actions">${actionsHtml}</div>
+  </header>
+
+  <nav class="cb-resume-toc" aria-label="简历目录">
+    <a href="#resume-education">01 教育经历</a>
+    <a href="#resume-skills">02 专业技能</a>
+    <a href="#resume-experience">03 实习经历</a>
+    <a href="#resume-projects">04 项目经历</a>
+    <a href="#resume-research">05 科研论文</a>
+  </nav>
+
+  <section class="cb-resume-stats" aria-label="核心成果速览">
+    ${highlightsHtml}
+  </section>
+
+  <section id="resume-education" class="cb-resume-section">
+    <p class="cb-kicker">${esc(r.education.kicker)}</p>
+    <h2 class="cb-resume-section__title">${esc(r.education.title)}</h2>
+    <div class="cb-resume-edu-grid">${eduItemsHtml}</div>
+    ${honorsHtml ? `<div class="cb-resume-honors"><span class="cb-label">竞赛与荣誉</span><ul class="cb-chips">${honorsHtml}</ul></div>` : ''}
+  </section>
+
+  <section id="resume-skills" class="cb-resume-section">
+    <p class="cb-kicker">${esc(r.skills.kicker)}</p>
+    <h2 class="cb-resume-section__title">${esc(r.skills.title)}</h2>
+    <div class="cb-resume-skills-grid">${skillsHtml}</div>
+  </section>
+
+  <section id="resume-experience" class="cb-resume-section">
+    <p class="cb-kicker">${esc(r.experience.kicker)}</p>
+    <h2 class="cb-resume-section__title">${esc(r.experience.title)}</h2>
+    <div class="cb-resume-stack-list">${expHtml}</div>
+  </section>
+
+  <section id="resume-projects" class="cb-resume-section">
+    <p class="cb-kicker">${esc(r.projects.kicker)}</p>
+    <h2 class="cb-resume-section__title">${esc(r.projects.title)}</h2>
+    <div class="cb-resume-stack-list">${projHtml}</div>
+  </section>
+
+  <section id="resume-research" class="cb-resume-section">
+    <p class="cb-kicker">${esc(r.research.kicker)}</p>
+    <h2 class="cb-resume-section__title">${esc(r.research.title)}</h2>
+    <div class="cb-resume-stack-list">${researchHtml}</div>
+  </section>
+
+  <footer class="cb-resume-footer cb-reveal">
+    <div class="cb-resume-footer__info">
+      <p class="cb-kicker">PRIVACY &amp; FULL VERSION</p>
+      <p class="cb-resume-footer__note">${esc(m.privacyNote)}</p>
+      <div class="cb-resume-footer__actions">
+        <a class="cb-btn cb-btn--primary" href="${esc(mailtoFull)}">邮件联系 ↗</a>
+        <button type="button" class="cb-btn cb-btn--ghost cb-copy-btn" data-copy="${esc(m.email)}">复制邮箱</button>
+      </div>
+    </div>
+    <div class="cb-resume-footer__qr">
+      <div class="cb-qr-box cb-qr-box--sm">
+        <img class="cb-qr-img cb-qr-img--light" src="${urlFor('/images/qrcode/chblue-qr-light.svg')}" alt="Chenblue 个人作品集二维码" loading="lazy" decoding="async">
+        <img class="cb-qr-img cb-qr-img--dark" src="${urlFor('/images/qrcode/chblue-qr-dark.svg')}" alt="Chenblue 个人作品集二维码" loading="lazy" decoding="async">
+      </div>
+      <div class="cb-resume-footer__qr-meta">
+        <span class="cb-mono">www.chblue.cc</span>
+        <span class="cb-muted cb-small">扫码访问作品集</span>
+        <a class="cb-link cb-qr-dl--light" href="${urlFor('/images/qrcode/chblue-card-light.png')}" download="chenblue-card-light.png">下载名片 ↓</a>
+        <a class="cb-link cb-qr-dl--dark" href="${urlFor('/images/qrcode/chblue-card-dark.png')}" download="chenblue-card-dark.png">下载名片 ↓</a>
+      </div>
+    </div>
+  </footer>
+</div>${CLIENT_ENHANCEMENT_SCRIPT}`;
+}
+
+// 页面中写 {% chblue_home %} / {% chblue_projects %} / {% chblue_resume %} 即可渲染
 hexo.extend.tag.register('chblue_home', function () {
   return renderHome(hexoCtx());
 });
 hexo.extend.tag.register('chblue_projects', function () {
   const ctx = hexoCtx();
   return `<div class="cb-home">${renderProjectsSection(ctx.site.data, ctx.url_for.bind(ctx))}</div>${CLIENT_ENHANCEMENT_SCRIPT}`;
+});
+hexo.extend.tag.register('chblue_resume', function () {
+  return renderResume(hexoCtx());
 });
 
 function hexoCtx() {
