@@ -863,9 +863,17 @@ body {
 }
 
 .cb-resume-hero__main {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.cb-resume-hero__text {
+  flex: 1;
+  min-width: 0;
 }
 
 .cb-resume-print-qr {
@@ -891,16 +899,16 @@ body {
 
 .cb-resume-avatar {
   flex-shrink: 0;
-  width: 104px;
-  height: 104px;
-  border-radius: 18px;
+  width: 148px;
+  height: 148px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1.5px solid var(--cb-line-strong);
   background: var(--cb-soft);
-  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.1);
+  box-shadow: 0 12px 32px rgba(26, 26, 26, 0.12);
 }
 [data-theme="dark"] .cb-resume-avatar {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 .cb-resume-avatar img {
   width: 100%;
@@ -910,13 +918,14 @@ body {
 }
 @media (max-width: 640px) {
   .cb-resume-hero__main {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 18px;
   }
   .cb-resume-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 14px;
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
   }
 }
 

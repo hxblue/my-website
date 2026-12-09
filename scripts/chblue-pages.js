@@ -451,13 +451,13 @@ function renderResume(ctx) {
   <header class="cb-resume-hero">
     <div class="cb-resume-hero__top">
       <div class="cb-resume-hero__main">
-        ${avatarHtml}
         <div class="cb-resume-hero__text">
           <p class="cb-eyebrow"><i class="cb-eyebrow__dot" aria-hidden="true"></i>${esc(m.badge)}</p>
           <h1 class="cb-resume-hero__name">${esc(m.name)}</h1>
           <p class="cb-resume-hero__tagline">${esc(m.tagline)}</p>
           <div class="cb-resume-meta">${contactLinksHtml}</div>
         </div>
+        ${avatarHtml}
       </div>
       <div class="cb-resume-print-qr" aria-hidden="true">
         <img src="${urlFor('/images/qrcode/chblue-qr-light.svg')}" alt="Chenblue 作品集二维码">
