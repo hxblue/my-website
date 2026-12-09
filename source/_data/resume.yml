@@ -5,7 +5,7 @@ meta:
   badge: 'Open to Intern · Agent 开发实习'
   tagline: '暨南大学（211）网络与信息安全硕士在读 · 专注多模态 Agent 架构、Coding Agent 与后端系统工程'
   # 后续有卡通/动漫头像时填入路径，例如 '/images/avatar-anime.webp'，留空则采用纯文字编辑风抬头
-  avatar: ''
+  avatar: '/images/avatar-portrait.jpg'
   avatarAlt: 'Chenblue 个人形象'
   email: 'Wanglemao03@163.com'
   emailSubject: '索取完整版简历 - 王乐茂'

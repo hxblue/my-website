@@ -36,7 +36,7 @@ social:
 favicon: /favicon.svg
 
 avatar:
-  img: /images/avatar.svg
+  img: /images/avatar-portrait.jpg
   effect: false
 
 disable_top_img: false
