@@ -126,9 +126,9 @@ footer:
     enable: true
     since: 2025
   copyright:
-    enable: true
+    enable: false
     version: false
-  custom_text: 'Built with Hexo + Butterfly · Deployed on Vercel'
+  custom_text: ''
 
 aside:
   enable: true

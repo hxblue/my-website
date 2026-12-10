@@ -3,9 +3,9 @@
 
 # Site
 title: Chenblue
-subtitle: 'Java 后端 · AI 应用'
-description: 'Chenblue 的个人作品集与技术博客，记录 Java 后端开发、AI 应用和工程实践。'
-keywords: [Chenblue, 全栈, Java 后端, AI 应用, 博客, 知识库]
+subtitle: 'Agent 开发 · 后端工程'
+description: 'Chenblue 的个人作品集与技术博客，专注 Agent 架构、后端工程与 AI 应用实践。'
+keywords: [Chenblue, Agent 开发, Java 后端, AI 应用, 博客, 知识库]
 author: Chenblue
 language: zh-CN
 timezone: Asia/Shanghai
