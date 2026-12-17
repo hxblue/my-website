@@ -77,11 +77,11 @@ skills:
       summary: '熟悉智能体循环、工具编排与检索增强'
       tags: ['ReAct', 'Tool Calling', 'MCP', 'RAG', 'LangChain', 'Spring AI']
     - name: '后端与存储'
-      summary: '具备 PostgreSQL 持久化及 SQL 优化经验'
-      tags: ['Spring Boot', 'MySQL', 'Redis', 'PostgreSQL']
+      summary: '具备高并发分库分表、缓存一致性及 SQL 优化经验'
+      tags: ['Spring Boot', 'Spring Cloud Alibaba', 'MySQL', 'Redis', 'Redisson', 'ShardingSphere', 'PostgreSQL']
     - name: '工程实践'
-      summary: '具备 SSE/Kafka 联调与 K8s 发布脚本开发经验'
-      tags: ['Git', 'Linux', 'Docker', 'SSE', 'Kafka', 'Kubernetes']
+      summary: '具备消息队列、分布式调度、SSE/Kafka 联调与 K8s 发布脚本开发经验'
+      tags: ['Git', 'Linux', 'Docker', 'SSE', 'Kafka', 'RocketMQ', 'XXL-Job', 'Kubernetes']
 
 experience:
   kicker: '03 / EXPERIENCE'
@@ -121,6 +121,21 @@ projects:
           detail: '基于 SWE-bench-Live 搭建自动评测流水线；通过自设上下文信息保留测试修复摘要模板缺陷，信息保留率由 17% 提升至 100%。'
         - title: '权限与协作'
           detail: '设计五层权限确认机制，单次会话弹窗由平均 30 次降至 5 次以内；实现多 Agent 并行协作与文件级隔离，跨文件重构耗时较单 Agent 降低约 60%。'
+    - name: '闪券通（FlashCoupon）'
+      subtitle: '高并发电商营销优惠券与结算平台'
+      techStack: ['Spring Boot 3', 'Spring Cloud Alibaba', 'ShardingSphere', 'RocketMQ 5.x', 'Redis', 'Redisson', 'MySQL', 'XXL-Job', 'EasyExcel']
+      summary: '面向电商营销场景的分布式优惠券系统，覆盖商家发券管理、百万级用户异步批量分发、C 端高并发秒杀领券、精准预约提醒与订单核销结算全链路，重点解决高并发防超卖、大规模分发可靠性与缓存一致性问题。'
+      points:
+        - title: '模板管控与分库分表'
+          detail: '基于责任链模式编排商家创建优惠券模板的参数校验，兼顾高内聚与可扩展性；结合自定义防重注解（@NoDuplicateSubmit）防重复提交、BizLog 记录操作留痕，并引入 ShardingSphere 对模板与用户券表进行分库分表以支撑海量数据存储与查询。'
+        - title: '百万级异步批量分发'
+          detail: '针对大批量定向发券易引发 OOM 与接口阻塞的问题，使用 EasyExcel 流式解析百万级用户文件，通过自定义线程池与 Redisson 延时队列异步执行解析，结合 XXL-Job 定时触发与 RocketMQ 解耦分发链路；消费端基于执行点位（断点续传）与批量写入提升吞吐，配合 MySQL 悲观行锁与唯一索引幂等自旋重试，保障分发不漏发、不超发。'
+        - title: '高并发秒杀与防穿透'
+          detail: '针对热点券查询与秒杀抢购，采用布隆过滤器、空值缓存与分布式锁防御缓存穿透与击穿；领券链路使用 Redis Lua 脚本执行原子校验实现快速失败，结合编程式事务缩短事务周期与 MySQL 悲观行锁防止超卖；基于 Binlog 异步回写缓存并辅以写后查询兜底保障最终一致，利用 Redis ZSet 按领取时间维护用户已领券列表。'
+        - title: '预约提醒与跨库优化'
+          detail: '基于 RocketMQ 5.x 任意延时消息实现抢券前精准提醒，采用线程池消费并结合 Redisson 延时队列兜底防止任务丢失；使用位图（Bitmap）压缩存储用户预约状态，借助布隆过滤器快速过滤已取消预约；针对分库分表下 IN 查询跨库问题，按库粒度拆分查询并在应用层聚合结果。'
+        - title: '核销结算与查询优化'
+          detail: '实现优惠券锁定、核销与退款完整状态流转，通过 Redisson 分布式锁与编程式事务保障并发安全；结算页查询用户可用/不可用券列表时引入 Redis Pipeline 批量拉取模板详情以降低网络 RTT 开销，并对比了同步与多线程两种结算计算模型在并发场景下的线程切换开销。'
     - name: 'Chenblue 智能协同云图库'
       subtitle: '团队图片管理与实时协作平台'
       liveUrl: 'http://8.163.131.203/'
