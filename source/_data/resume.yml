@@ -107,6 +107,22 @@ projects:
   kicker: '04 / PROJECTS'
   title: '项目经历'
   items:
+    - name: 'Cobalt Personal Agent'
+      subtitle: '可自部署个人 AI 助手与工程控制台'
+      liveUrl: 'https://cobalt.chblue.cc/'
+      githubUrl: 'https://github.com/hxblue/cobalt'
+      techStack: ['TypeScript', 'Bun', 'React 18', 'Ink', 'SQLite', 'MCP', 'WebSocket', 'SenseVoice']
+      metrics: ['Web / PWA / 飞书 / TUI 四端协同', '源文逐字溯源记忆', 'Draft-First 安全审批', '离线 IndexedDB 断点续传']
+      summary: '面向个人知识沉淀与工程协作的自部署 AI 助手，打通手机端语音速记、现场多人会议转写、每日自动复盘、口头承诺提取与终端 Coding Agent 能力，基于云端常驻大脑与本地轻采集器混合架构运行。'
+      points:
+        - title: '可溯源日记与长期记忆'
+          detail: '基于 SQLite 与按日期生成的 Markdown 构建个人记忆库，定时增量复盘每日记录并自动隔离私密条目与会议逐字稿；对模型引用的片段进行逐字核对，支持按主题回溯具体日期与原始出处。'
+        - title: '多端协同与语音会议'
+          detail: '覆盖 Web/PWA、飞书机器人与终端 TUI；手机 PWA 支持 IndexedDB 断网暂存录音分片与自动重传，现场会议支持精准说话人分离或本地离线 SenseVoice 转写，Windows 端通过 WASAPI 双路采集并支持本地转写后仅推送纯文本。'
+        - title: '安全审批与飞书联动'
+          detail: '设计 Draft-First 审批箱（Sentinel），具备 DLP、防注入、可撤销机制与安全审计轨迹；接入飞书企业自建应用与个人白名单，支持语音速记同步、会议摘要推送及卡片原位一键批准/撤销。'
+        - title: '终端 TUI 与工程能力'
+          detail: '基于 React Ink 构建终端交互界面，集成多模型协议（Anthropic / OpenAI 兼容）与 MCP 客户端，支持分级权限控制、上下文压缩、检查点回滚、Git Worktree 隔离及多角色 Code Review。'
     - name: 'Mewcode Coding Agent'
       subtitle: '终端 AI 编程助手'
       techStack: ['Python', 'MCP', 'ReAct', 'Skill', 'Multi-Agent']

@@ -1,4 +1,15 @@
 # 代表项目（原 src/data/projects.ts）。首页和 /projects/ 都从这里读取。
+- name: 'Cobalt Personal Agent'
+  label: '个人 AI 助手 / 多端智能体'
+  description: '可自部署的个人 AI 助手与工程控制台。支持手机 PWA 与语音速记、现场多人会议转写与承诺提取、源文可溯源的日记复盘与长期记忆、飞书机器人及 Draft-First 安全审批，也内置终端 TUI 编程与多 Agent 协作能力。'
+  image: '/images/projects/cobalt-agent.png'
+  imageAlt: 'Cobalt Personal Agent 工作台界面，展示对话控制台、今日记录复盘与承诺提取'
+  status: '已上线'
+  highlights: ['可溯源长期记忆', '语音与会议转写', '飞书与 PWA 多端', 'Draft-First 审批箱', '终端 TUI 编程']
+  techStack: ['TypeScript', 'Bun', 'React 18', 'Ink', 'SQLite', 'MCP']
+  githubUrl: 'https://github.com/hxblue/cobalt'
+  liveUrl: 'https://cobalt.chblue.cc/'
+
 - name: 'sspOffer 面经助手'
   label: 'AI 应用 / 后端面试'
   description: '我基于开源的 sspOffer 搭建的后端面试训练平台。可以练习知识点表达，整理简历、投递与实习经历，搜索面经，做 AI 模拟面试与复盘，也可以用在线 IDE 刷题。'
